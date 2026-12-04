@@ -1070,7 +1070,7 @@ class TransactionBuilder {
         data: {},
         updateMask: new Set(),
         transforms: new Map(),
-        delete: false,
+        replace: false,
         exists: null,
         updateTime: null
       });
@@ -1125,6 +1125,7 @@ class TransactionBuilder {
       }
     } else {
       operation.updateMask.clear();
+      operation.replace = true;
     }
 
     if (typeof exists === "boolean") operation.exists = exists;
@@ -1146,11 +1147,15 @@ class TransactionBuilder {
 
     mergeObjects(operation.data, data);
 
-    for (const field of Object.keys(data || {})) {
-      operation.updateMask.add(field);
+        if (!operation.replace) {
+      for (const field of Object.keys(data || {})) {
+        operation.updateMask.add(field);
+      }
     }
 
-    if (typeof exists === "boolean") operation.exists = exists;
+    if (typeof exists === "boolean" && operation.exists === null) {
+      operation.exists = exists;
+    }
     if (updateTime) operation.updateTime = updateTime;
 
     return this;
@@ -1321,12 +1326,14 @@ class TransactionBuilder {
         }
       };
 
-      if (operation.updateMask.size) {
+            if (operation.updateMask.size) {
         write.updateMask = {
           fieldPaths: [...operation.updateMask]
         };
+      } else if (!operation.replace) {
+        // Transform-only write (increment/timestamp): keep other fields.
+        write.updateMask = { fieldPaths: [] };
       }
-
       if (operation.transforms.size) {
         write.updateTransforms = [];
 
