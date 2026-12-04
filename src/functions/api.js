@@ -441,7 +441,7 @@ async function handleTaskClaim(context, body) {
     tx.update(
       `users/${user.uid}`,
       {
-        tasksDay: today,
+        tasksToday: tasksToday + 1,
         lastActiveAt: now,
         lastActiveDay: today
       },
@@ -605,7 +605,7 @@ async function handleVerify(context, body) {
     tx.update(
       `users/${user.uid}`,
       {
-        tasksDay: today,
+        tasksToday: tasksToday + 1,
         lastActiveAt: now,
         lastActiveDay: today
       },
@@ -613,8 +613,7 @@ async function handleVerify(context, body) {
         exists: true
       }
     );
-
-    tx.increment(`users/${user.uid}`, "tasksToday", tasksToday + 1 - tasksToday);
+    
     tx.increment(`users/${user.uid}`, "completedTasks", 1);
     tx.increment(`users/${user.uid}`, "balance", reward);
     tx.increment(`users/${user.uid}`, "totalEarned", reward);
