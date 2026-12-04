@@ -298,11 +298,17 @@ async function handleTaskStart(context, body) {
   const transaction = await runTransaction(env, async (tx) => {
     const task = await tx.get(`partner_tasks/${taskId}`);
 
-    if (!task || task.enabled === false) {
+        const sessionProvider = await tx.get(`video_ads/${session.provider}`);
+
+    if (
+      !sessionProvider ||
+      sessionProvider.enabled === false ||
+      sessionProvider.clientCallbackMode === false
+    ) {
       throw new AppError(
-        "This task is not available.",
-        404,
-        "TASK_NOT_FOUND"
+        "This provider is rewarded by server postback only.",
+        400,
+        "AD_POSTBACK_ONLY"
       );
     }
 
