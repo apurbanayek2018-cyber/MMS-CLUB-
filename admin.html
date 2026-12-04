@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0208">
+  <title>MMS CLUB Admin</title>
+
+  <link rel="icon" href="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0208;
+      --bg-2: #150411;
+      --panel: rgba(255, 255, 255, 0.07);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --stroke: rgba(255, 255, 255, 0.15);
+      --text: #fff7fb;
+      --muted: rgba(255, 247, 251, 0.66);
+      --primary: #ff2d8f;
+      --accent: #e8123c;
+      --gold: #ffc933;
+      --green: #31d78f;
+      --red: #ff4f68;
+      --radius: 18px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Critical: a display rule must never override the hidden attribute. */
+    [hidden] {
+      display: none !important;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255, 45, 143, 0.25), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(255, 201, 51, 0.14), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--gold);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    /* Buttons */
+
+    .btn {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      background: var(--panel-strong);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 10px 26px rgba(255, 45, 143, 0.3);
+      color: #fff;
+    }
+
+    .btn-danger {
+      border-color: rgba(255, 79, 104, 0.4);
+      background: rgba(255, 79, 104, 0.14);
+      color: var(--red);
+    }
+
+    .btn-success {
+      border-color: rgba(49, 215, 143, 0.4);
+      background: rgba(49, 215, 143, 0.14);
+      color: var(--green);
+    }
+
+    .btn-small {
+      min-height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Forms */
+
+    .field {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea,
+    .input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      outline: 0;
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 45, 143, 0.2);
+    }
+
+    .field select option {
+      color: #111;
+    }
+
+    .field small {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .check input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid .wide {
+      grid-column: 1 / -1;
+    }
+
+    .image-preview {
+      width: 100%;
+      max-width: 220px;
+      max-height: 130px;
+      object-fit: cover;
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .form-error {
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 79, 104, 0.4);
+      border-radius: 12px;
+      background: rgba(255, 79, 104, 0.12);
+      color: #ffd4dc;
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    /* Login */
+
+    .login-screen {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: min(400px, 100%);
+      display: grid;
+      gap: 16px;
+      padding: 26px;
+      border: 1px solid var(--stroke);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(20px);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .login-brand img,
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--stroke);
+    }
+
+    .login-brand h1 {
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+
+    .login-brand p,
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* App layout */
+
+    .admin-app {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
+      padding: 16px 12px;
+      border-right: 1px solid var(--stroke);
+      background: rgba(15, 3, 12, 0.92);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+
+    .brand strong {
+      display: block;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-group {
+      margin: 14px 8px 6px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(255, 45, 143, 0.32), rgba(232, 18, 60, 0.28));
+      color: #fff;
+    }
+
+    .content {
+      min-width: 0;
+      padding: 16px 18px calc(40px + var(--safe-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: -16px -18px 16px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--stroke);
+      background: rgba(10, 2, 8, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar h2 {
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .role-chip,
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(255, 201, 51, 0.14);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .chip-green {
+      background: rgba(49, 215, 143, 0.14);
+      color: var(--green);
+    }
+
+    .chip-red {
+      background: rgba(255, 79, 104, 0.14);
+      color: var(--red);
+    }
+
+    /* Cards, tables */
+
+    .card {
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+    }
+
+    .card > h3 {
+      margin-bottom: 12px;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      padding: 14px;
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 26px;
+      letter-spacing: -0.04em;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar .grow {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    td img.thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .check-row:last-child {
+      border-bottom: 0;
+    }
+
+    .empty {
+      padding: 28px 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    pre.output {
+      max-height: 280px;
+      overflow: auto;
+      padding: 12px;
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Overlays */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal {
+      width: min(720px, 100%);
+      max-height: 90vh;
+      max-height: 90dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      background: var(--bg-2);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal.small {
+      width: min(400px, 100%);
+    }
+
+    .modal-head,
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    .modal-head {
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .modal-foot {
+      justify-content: flex-end;
+      border-top: 1px solid var(--stroke);
+    }
+
+    .modal-body {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .toast-region {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + var(--safe-bottom));
+      z-index: 90;
+      width: min(380px, calc(100% - 28px));
+      display: grid;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 12px 14px;
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      background: rgba(25, 6, 20, 0.96);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      word-break: break-word;
+    }
+
+    .toast.success {
+      border-color: rgba(49, 215, 143, 0.4);
+    }
+
+    .toast.error {
+      border-color: rgba(255, 79, 104, 0.5);
+    }
+
+    /* Mobile */
+
+    @media (max-width: 860px) {
+      .admin-app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 50;
+        width: min(280px, 84vw);
+        transform: translateX(-100%);
+        transition: transform 220ms ease;
+      }
+
+      .sidebar.open {
+        transform: none;
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .content {
+        padding: 12px 12px calc(40px + var(--safe-bottom));
+      }
+
+      .topbar {
+        margin: -12px -12px 14px;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Login -->
+  <main class="login-screen" id="login-screen">
+    <form class="login-card" id="login-form" novalidate>
+      <div class="login-brand">
+        <img
+          src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+          alt="MMS CLUB logo"
+          width="46"
+          height="46"
+        >
+        <div>
+          <h1>MMS CLUB</h1>
+          <p>Admin panel</p>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Email</span>
+        <input
+          id="login-email"
+          type="email"
+          autocomplete="username"
+          required
+        >
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input
+          id="login-password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+      </label>
+
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+
+      <button class="btn btn-primary btn-block" id="login-submit" type="submit">
+        Sign in
+      </button>
+    </form>
+  </main>
+
+  <!-- Admin application -->
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+      <div class="brand">
+        <img
+          src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+          alt=""
+          width="46"
+          height="46"
+        >
+        <div>
+          <strong>MMS CLUB</strong>
+          <span class="muted">Admin</span>
+        </div>
+      </div>
+
+      <p class="nav-group">Overview</p>
+      <button class="nav-btn active" type="button" data-module="dashboard" data-roles="super,manager,support">Dashboard</button>
+      <button class="nav-btn" type="button" data-module="setup" data-roles="super,manager,support">Setup checklist</button>
+
+      <p class="nav-group">Configuration</p>
+      <button class="nav-btn" type="button" data-module="settings" data-roles="super,manager">Settings</button>
+      <button class="nav-btn" type="button" data-module="adproviders" data-roles="super,manager">Ad providers</button>
+      <button class="nav-btn" type="button" data-module="layout" data-roles="super,manager">App layout</button>
+      <button class="nav-btn" type="button" data-module="texts" data-roles="super,manager">App texts</button>
+
+      <p class="nav-group">People and money</p>
+      <button class="nav-btn" type="button" data-module="users" data-roles="super,manager,support">Users</button>
+      <button class="nav-btn" type="button" data-module="withdrawals" data-roles="super,manager,support">Withdrawals</button>
+
+      <p class="nav-group">Content</p>
+      <button class="nav-btn" type="button" data-module="links" data-roles="super,manager,support">Viral links</button>
+      <button class="nav-btn" type="button" data-module="partner_tasks" data-roles="super,manager,support">Partner tasks</button>
+      <button class="nav-btn" type="button" data-module="verification_tasks" data-roles="super,manager,support">Verification tasks</button>
+      <button class="nav-btn" type="button" data-module="banners" data-roles="super,manager,support">Banners</button>
+      <button class="nav-btn" type="button" data-module="floaters" data-roles="super,manager,support">Floating GIFs</button>
+      <button class="nav-btn" type="button" data-module="milestones" data-roles="super,manager,support">Milestones</button>
+      <button class="nav-btn" type="button" data-module="notifications" data-roles="super,manager,support">Notifications</button>
+      <button class="nav-btn" type="button" data-module="files" data-roles="super,manager,support">Bot files</button>
+
+      <p class="nav-group">Records</p>
+      <button class="nav-btn" type="button" data-module="transactions" data-roles="super,manager,support">Transactions</button>
+      <button class="nav-btn" type="button" data-module="referrals" data-roles="super,manager,support">Referrals</button>
+      <button class="nav-btn" type="button" data-module="completions" data-roles="super,manager,support">Task completions</button>
+      <button class="nav-btn" type="button" data-module="auditlog" data-roles="super,manager,support">Audit log</button>
+
+      <p class="nav-group">Team</p>
+      <button class="nav-btn" type="button" data-module="admins" data-roles="super">Admin roles</button>
+
+      <p class="nav-group">Account</p>
+      <button class="nav-btn" type="button" id="logout-button">Sign out</button>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button
+            class="btn btn-small menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+          >
+            Menu
+          </button>
+          <h2 id="module-title">Dashboard</h2>
+        </div>
+
+        <div class="topbar-right">
+          <span class="muted" id="admin-email"></span>
+          <span class="role-chip" id="admin-role"></span>
+        </div>
+      </header>
+
+      <div id="module-root" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- Create / edit modal. admin.js fills #form-body and handles submit. -->
+  <div class="overlay" id="form-overlay" hidden>
+    <form
+      class="modal"
+      id="modal-form"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="form-title"
+      novalidate
+    >
+      <div class="modal-head">
+        <h3 id="form-title">Edit</h3>
+        <button
+          class="btn btn-small"
+          id="form-close"
+          type="button"
+          aria-label="Close"
+        >
+          Close
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div id="form-body"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn" id="form-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="form-save" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Confirmation dialog -->
+  <div class="overlay" id="confirm-overlay" hidden>
+    <section
+      class="modal small"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+    >
+      <div class="modal-head">
+        <h3 id="confirm-title">Confirm</h3>
+      </div>
+
+      <div class="modal-body">
+        <p id="confirm-message"></p>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirm-accept" type="button">Confirm</button>
+      </div>
+    </section>
+  </div>
+
+  <div
+    class="toast-region"
+    id="toast-region"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
