@@ -1348,7 +1348,8 @@ async function maybeReleaseReferral(tx, user) {
 /* -------------------------------------------------------------------------- */
 /* Admin actions                                                              */
 /* -------------------------------------------------------------------------- */
-
+  "admin.admins.upsert": handleAdminAdminsUpsert,
+  "admin.admins.delete": handleAdminAdminsDelete
 async function handleAdminMe(context) {
   const { env, request } = context;
   const { admin, firebaseUser } = await authenticateAdminRequest(env, request);
@@ -1367,9 +1368,19 @@ async function handleAdminUpdateSettings(context, body) {
   const { env, request } = context;
   await authenticateAdminRequest(env, request, ["super", "manager"]);
 
+  const docName = cleanIdentifier(body?.doc, 20) || "app";
+
+  if (!["app", "ui"].includes(docName)) {
+    throw new AppError(
+      "Invalid settings document.",
+      400,
+      "INVALID_SETTINGS_DOC"
+    );
+  }
+
   const incoming = body?.settings;
 
-  if (!incoming || typeof incoming !== "object") {
+  if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) {
     throw new AppError(
       "Settings payload is required.",
       400,
@@ -1378,7 +1389,7 @@ async function handleAdminUpdateSettings(context, body) {
   }
 
   await commitWrites(env, (tx) => {
-    tx.set("settings/app", incoming, {
+    tx.set(`settings/${docName}`, incoming, {
       merge: true
     });
   });
@@ -1386,10 +1397,10 @@ async function handleAdminUpdateSettings(context, body) {
   const settings = await getAppSettings(env);
 
   return ok({
-    settings
+    settings,
+    doc: docName
   });
 }
-
 async function handleAdminWithdrawalDecision(context, body) {
   const { env, request } = context;
   const { admin, firebaseUser } =
@@ -1805,5 +1816,125 @@ const ACTIONS = {
   "admin.users.adjustCoins": handleAdminAdjustCoins,
   "admin.users.setBlocked": handleAdminSetBlocked,
   "admin.content.upsert": handleAdminUpsertContent,
-  "admin.content.delete": handleAdminDeleteContent
+  "admin.content.delete": handleAdminDeleteContent async function handleAdminAdminsUpsert(context, body) {
+  const { env, request } = context;
+  const { firebaseUser } =
+    await authenticateAdminRequest(env, request, ["super"]);
+
+  const uid = cleanIdentifier(body?.uid, 150);
+
+  if (!uid) {
+    throw new AppError(
+      "Firebase UID is required.",
+      400,
+      "UID_REQUIRED"
+    );
+  }
+
+  const email = cleanText(body?.email, 200);
+  const name = cleanText(body?.name, 150);
+  const role = normalizeAdminRole(body?.role);
+  const tgId = cleanText(body?.tgId, 30).replace(/[^0-9]/g, "");
+  const enabled = boolean(body?.enabled, true);
+  const now = utcTimestamp();
+
+  await runTransaction(env, async (tx) => {
+    const existing = await tx.get(`admins/${uid}`);
+    const previousTgId = existing?.tgId ? String(existing.tgId) : "";
+
+    tx.set(
+      `admins/${uid}`,
+      {
+        email,
+        name,
+        role,
+        tgId,
+        enabled,
+        updatedAt: now,
+        createdAt: existing?.createdAt || now
+      },
+      {
+        merge: true
+      }
+    );
+
+    if (previousTgId && previousTgId !== tgId) {
+      tx.delete(`admin_tg/${previousTgId}`);
+    }
+
+    if (tgId) {
+      tx.set(
+        `admin_tg/${tgId}`,
+        {
+          uid,
+          updatedAt: now
+        },
+        {
+          merge: true
+        }
+      );
+    }
+
+    tx.set(
+      `admin_logs/${transactionId("log")}`,
+      {
+        uid: firebaseUser.uid,
+        action: "admin_upsert",
+        targetId: uid,
+        role,
+        createdAt: now
+      },
+      {
+        exists: false
+      }
+    );
+  });
+
+  return ok({ uid });
+}
+
+async function handleAdminAdminsDelete(context, body) {
+  const { env, request } = context;
+  const { firebaseUser } =
+    await authenticateAdminRequest(env, request, ["super"]);
+
+  const uid = cleanIdentifier(body?.uid, 150);
+
+  if (!uid) {
+    throw new AppError("uid is required.", 400, "UID_REQUIRED");
+  }
+
+  if (uid === firebaseUser.uid) {
+    throw new AppError(
+      "You cannot delete your own administrator account.",
+      400,
+      "CANNOT_DELETE_SELF"
+    );
+  }
+
+  await runTransaction(env, async (tx) => {
+    const existing = await tx.get(`admins/${uid}`);
+
+    tx.delete(`admins/${uid}`);
+
+    if (existing?.tgId) {
+      tx.delete(`admin_tg/${existing.tgId}`);
+    }
+
+    tx.set(
+      `admin_logs/${transactionId("log")}`,
+      {
+        uid: firebaseUser.uid,
+        action: "admin_delete",
+        targetId: uid,
+        createdAt: utcTimestamp()
+      },
+      {
+        exists: false
+      }
+    );
+  });
+
+  return ok({ uid });
+}
 };
