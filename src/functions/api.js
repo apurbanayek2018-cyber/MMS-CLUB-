@@ -786,7 +786,23 @@ async function handleAdStart(context, body) {
   const { env } = context;
   const { user } = await requireTelegramUser(env, body);
   const provider = cleanIdentifier(body?.provider, 40) || "unknown";
+  const providerDoc = await getDocument(env, `video_ads/${provider}`);
 
+  if (!providerDoc || providerDoc.enabled === false) {
+    throw new AppError(
+      "This ad provider is not available.",
+      404,
+      "AD_PROVIDER_NOT_FOUND"
+    );
+  }
+
+  if (providerDoc.clientCallbackMode === false) {
+    throw new AppError(
+      "This provider is rewarded by server postback only.",
+      400,
+      "AD_POSTBACK_ONLY"
+    );
+  }
   const settings = await getAppSettings(env);
   const limit = Math.max(0, Number(settings.rewards.dailyAdSets || 0));
   const today = utcDay();
@@ -851,7 +867,7 @@ async function handleAdComplete(context, body) {
   const result = await runTransaction(env, async (tx) => {
     const session = await tx.get(`ad_sessions/${sessionId}`);
 
-    if (!session || session.uid !== user.uid) {
+        if (!session || session.uid !== user.uid) {
       throw new AppError(
         "Ad session is invalid.",
         404,
