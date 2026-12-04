@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+  >
+
+  <meta name="application-name" content="MMS CLUB">
+  <meta name="theme-color" content="#0a0208">
+  <meta name="color-scheme" content="dark light">
+
+  <meta
+    name="description"
+    content="MMS CLUB promotional rewards platform with virtual coins."
+  >
+
+  <title>MMS CLUB</title>
+
+  <link
+    rel="icon"
+    href="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <noscript>
+    <main class="fatal-message">
+      <img
+        src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+        alt="MMS CLUB logo"
+        width="96"
+        height="96"
+      >
+      <h1>MMS CLUB</h1>
+      <p>JavaScript must be enabled to open this app.</p>
+    </main>
+  </noscript>
+
+  <!-- Decorative background -->
+  <div class="app-background" aria-hidden="true">
+    <div class="background-image" id="background-image"></div>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Splash and real loading progress -->
+  <section
+    class="splash-screen"
+    id="splash-screen"
+    aria-labelledby="splash-title"
+  >
+    <div class="splash-particles" id="splash-particles" aria-hidden="true"></div>
+
+    <div class="splash-logo-stage">
+      <div class="orbit orbit-one" aria-hidden="true"></div>
+      <div class="orbit orbit-two" aria-hidden="true"></div>
+      <div class="shockwave shockwave-one" aria-hidden="true"></div>
+      <div class="shockwave shockwave-two" aria-hidden="true"></div>
+
+      <svg
+        class="progress-ring"
+        viewBox="0 0 160 160"
+        role="img"
+        aria-label="Loading progress"
+      >
+        <circle
+          class="progress-ring-track"
+          cx="80"
+          cy="80"
+          r="72"
+        ></circle>
+
+        <circle
+          class="progress-ring-value"
+          id="progress-ring-value"
+          cx="80"
+          cy="80"
+          r="72"
+        ></circle>
+      </svg>
+
+      <div class="splash-logo-frame">
+        <img
+          class="brand-logo"
+          id="splash-logo"
+          src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+          alt="MMS CLUB logo"
+          width="116"
+          height="116"
+        >
+        <span class="logo-light-sweep" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <h1 id="splash-title">MMS CLUB</h1>
+    <p class="splash-tagline" data-i18n="rewardsHub">Rewards Hub</p>
+
+    <div class="loading-status" id="loading-status" aria-live="polite">
+      <span data-i18n="loading">Loading</span>
+      <strong id="loading-percent">0%</strong>
+    </div>
+
+    <div
+      class="splash-error"
+      id="splash-error"
+      role="alert"
+      hidden
+    >
+      <p id="splash-error-message"></p>
+
+      <button
+        class="button button-primary"
+        id="retry-login-button"
+        type="button"
+        data-i18n="retry"
+      >
+        Retry
+      </button>
+    </div>
+
+    <div
+      class="welcome-card glass-card"
+      id="welcome-card"
+      hidden
+    >
+      <img
+        id="welcome-avatar"
+        class="welcome-avatar"
+        src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+        alt=""
+        width="58"
+        height="58"
+      >
+
+      <div>
+        <p class="eyebrow" data-i18n="welcome">Welcome</p>
+        <h2 id="welcome-name">User</h2>
+      </div>
+
+      <button
+        class="button button-primary welcome-button"
+        id="enter-app-button"
+        type="button"
+        data-i18n="enterApp"
+      >
+        Enter MMS CLUB
+      </button>
+    </div>
+  </section>
+
+  <!-- Opened outside Telegram -->
+  <section
+    class="platform-message"
+    id="outside-telegram"
+    hidden
+    aria-labelledby="outside-telegram-title"
+  >
+    <div class="glass-card platform-card">
+      <img
+        src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+        alt="MMS CLUB logo"
+        width="104"
+        height="104"
+      >
+
+      <h1 id="outside-telegram-title">MMS CLUB</h1>
+
+      <p data-i18n="openInsideTelegram">
+        Please open this app inside Telegram.
+      </p>
+
+      <a
+        class="button button-primary"
+        id="open-bot-link"
+        href="https://t.me/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="openTelegram"
+      >
+        Open Telegram
+      </a>
+    </div>
+  </section>
+
+  <!-- Offline notice -->
+  <div
+    class="offline-banner"
+    id="offline-banner"
+    role="status"
+    hidden
+  >
+    <span class="status-dot"></span>
+    <span data-i18n="offlineMessage">
+      You are offline. Some actions are unavailable.
+    </span>
+  </div>
+
+  <!-- Main application -->
+  <div class="app-shell" id="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img
+          class="topbar-logo"
+          id="topbar-logo"
+          src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+          alt=""
+          width="42"
+          height="42"
+        >
+
+        <div>
+          <p class="topbar-name">MMS CLUB</p>
+          <p class="topbar-subtitle" data-i18n="rewardsHub">Rewards Hub</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          class="icon-button"
+          id="notification-button"
+          type="button"
+          aria-label="Notifications"
+        >
+          <span class="icon" aria-hidden="true">🔔</span>
+          <span
+            class="notification-badge"
+            id="notification-badge"
+            hidden
+          >0</span>
+        </button>
+
+        <button
+          class="avatar-button"
+          id="profile-shortcut"
+          type="button"
+          aria-label="Open profile"
+        >
+          <img
+            id="topbar-avatar"
+            src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+            alt=""
+            width="42"
+            height="42"
+          >
+        </button>
+      </div>
+    </header>
+
+    <main class="tab-container" id="tab-container">
+      <!-- Home -->
+      <section
+        class="tab-panel active"
+        id="tab-home"
+        data-tab-panel="home"
+        aria-labelledby="nav-home"
+      >
+        <div class="hero-card glass-card spotlight-card">
+          <span class="hero-border" aria-hidden="true"></span>
+
+          <div class="hero-brand-row">
+            <img
+              class="hero-logo"
+              id="hero-logo"
+              src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+              alt=""
+              width="54"
+              height="54"
+            >
+
+            <div class="hero-brand-copy">
+              <div
+                class="wave-brand"
+                aria-label="MMS CLUB"
+              >
+                <span style="--delay:0ms">M</span>
+                <span style="--delay:55ms">M</span>
+                <span style="--delay:110ms">S</span>
+                <span class="word-gap" aria-hidden="true"></span>
+                <span style="--delay:165ms">C</span>
+                <span style="--delay:220ms">L</span>
+                <span style="--delay:275ms">U</span>
+                <span style="--delay:330ms">B</span>
+              </div>
+
+              <p data-i18n="rewardsHub">Rewards Hub</p>
+            </div>
+          </div>
+
+          <div class="balance-area">
+            <p class="balance-label" data-i18n="virtualBalance">
+              Virtual balance
+            </p>
+
+            <div class="balance-line">
+              <strong id="balance-value">0</strong>
+              <span id="coin-label">Coins</span>
+            </div>
+          </div>
+
+          <div class="level-row">
+            <div class="level-copy">
+              <span>
+                <span data-i18n="level">Level</span>
+                <strong id="user-level">1</strong>
+              </span>
+
+              <span id="xp-label">0 / 100 XP</span>
+            </div>
+
+            <div
+              class="progress-bar"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="xp-progress"
+            >
+              <span id="xp-progress-fill"></span>
+            </div>
+          </div>
+
+          <p
+            class="powered-by"
+            aria-label="Powered by APURBA NAYEK"
+          >
+            <span style="--delay:0ms">P</span>
+            <span style="--delay:40ms">o</span>
+            <span style="--delay:80ms">w</span>
+            <span style="--delay:120ms">e</span>
+            <span style="--delay:160ms">r</span>
+            <span style="--delay:200ms">e</span>
+            <span style="--delay:240ms">d</span>
+            <span class="word-gap" aria-hidden="true"></span>
+            <span style="--delay:280ms">b</span>
+            <span style="--delay:320ms">y</span>
+            <span class="word-gap" aria-hidden="true"></span>
+            <span style="--delay:360ms">A</span>
+            <span style="--delay:400ms">P</span>
+            <span style="--delay:440ms">U</span>
+            <span style="--delay:480ms">R</span>
+            <span style="--delay:520ms">B</span>
+            <span style="--delay:560ms">A</span>
+            <span class="word-gap" aria-hidden="true"></span>
+            <span style="--delay:600ms">N</span>
+            <span style="--delay:640ms">A</span>
+            <span style="--delay:680ms">Y</span>
+            <span style="--delay:720ms">E</span>
+            <span style="--delay:760ms">K</span>
+          </p>
+        </div>
+
+        <section
+          class="announcement-card glass-card"
+          id="announcement-card"
+          hidden
+        >
+          <span class="announcement-icon" aria-hidden="true">📣</span>
+
+          <div>
+            <p class="eyebrow" data-i18n="announcement">Announcement</p>
+            <p id="announcement-text"></p>
+          </div>
+
+          <button
+            class="icon-button compact"
+            id="close-announcement"
+            type="button"
+            aria-label="Close announcement"
+          >
+            ×
+          </button>
+        </section>
+
+        <section
+          class="stats-grid"
+          id="home-stats"
+          aria-label="Account statistics"
+        >
+          <article class="stat-card glass-card">
+            <span class="stat-icon" aria-hidden="true">🔓</span>
+            <strong id="stat-unlocks">0</strong>
+            <span data-i18n="unlocks">Unlocks</span>
+          </article>
+
+          <article class="stat-card glass-card">
+            <span class="stat-icon" aria-hidden="true">👥</span>
+            <strong id="stat-referrals">0</strong>
+            <span data-i18n="referrals">Referrals</span>
+          </article>
+
+          <article class="stat-card glass-card">
+            <span class="stat-icon" aria-hidden="true">✅</span>
+            <strong id="stat-tasks-today">0</strong>
+            <span data-i18n="tasksToday">Tasks today</span>
+          </article>
+        </section>
+
+        <section
+          class="banner-section"
+          id="banner-section"
+          aria-label="Promotions"
+        >
+          <div
+            class="banner-slider glass-card"
+            id="banner-slider"
+          >
+            <div
+              class="banner-track"
+              id="banner-track"
+              aria-live="off"
+            ></div>
+
+            <button
+              class="banner-arrow banner-previous"
+              id="banner-previous"
+              type="button"
+              aria-label="Previous banner"
+            >
+              ‹
+            </button>
+
+            <button
+              class="banner-arrow banner-next"
+              id="banner-next"
+              type="button"
+              aria-label="Next banner"
+            >
+              ›
+            </button>
+
+            <div
+              class="banner-dots"
+              id="banner-dots"
+              aria-label="Banner pages"
+            ></div>
+          </div>
+        </section>
+
+        <section class="content-toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+
+            <input
+              id="link-search"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              maxlength="100"
+              data-i18n-placeholder="searchLinks"
+              placeholder="Search links"
+            >
+          </label>
+
+          <div
+            class="segmented-control"
+            role="group"
+            aria-label="Sort links"
+          >
+            <button
+              class="segment active"
+              id="trending-filter"
+              type="button"
+              data-link-sort="trending"
+              data-i18n="trending"
+            >
+              Trending
+            </button>
+
+            <button
+              class="segment"
+              id="latest-filter"
+              type="button"
+              data-link-sort="latest"
+              data-i18n="latest"
+            >
+              Latest
+            </button>
+          </div>
+        </section>
+
+        <div
+          class="skeleton-list"
+          id="home-skeleton"
+          aria-label="Loading content"
+        >
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <section
+          class="link-grid"
+          id="link-grid"
+          aria-live="polite"
+          hidden
+        ></section>
+
+        <div
+          class="empty-state glass-card"
+          id="links-empty"
+          hidden
+        >
+          <span aria-hidden="true">🔍</span>
+          <h2 data-i18n="noLinks">No links found</h2>
+          <p data-i18n="tryAnotherSearch">Try another search.</p>
+        </div>
+      </section>
+
+      <!-- Earn -->
+      <section
+        class="tab-panel"
+        id="tab-earn"
+        data-tab-panel="earn"
+        aria-labelledby="nav-earn"
+        hidden
+      >
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow" data-i18n="earn">Earn</p>
+            <h1 data-i18n="completeAndEarn">
+              Complete tasks and earn virtual coins
+            </h1>
+          </div>
+        </header>
+
+        <article class="ad-reward-card glass-card spotlight-card">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="rewardedAds">Rewarded ads</p>
+              <h2 data-i18n="watchTwoStepAds">Watch 2-step video ads</h2>
+            </div>
+
+            <span class="reward-chip">
+              +<span id="ad-reward-value">20</span>
+              <span id="ad-coin-label">Coins</span>
+            </span>
+          </div>
+
+          <div class="ad-stepper" id="ad-stepper">
+            <div class="ad-step active" data-ad-step="1">
+              <span>1</span>
+              <small data-i18n="videoOne">Video 1</small>
+            </div>
+
+            <span class="ad-step-line"></span>
+
+            <div class="ad-step" data-ad-step="2">
+              <span>2</span>
+              <small data-i18n="videoTwo">Video 2</small>
+            </div>
+
+            <span class="ad-step-line"></span>
+
+            <div class="ad-step" data-ad-step="reward">
+              <span>✓</span>
+              <small data-i18n="reward">Reward</small>
+            </div>
+          </div>
+
+          <div class="ad-limit-row">
+            <span data-i18n="today">Today</span>
+            <strong>
+              <span id="ad-sets-today">0</span>/<span id="ad-daily-limit">5</span>
+            </strong>
+          </div>
+
+          <button
+            class="button button-primary button-full"
+            id="watch-ad-button"
+            type="button"
+            data-i18n="watchAd"
+          >
+            Watch ad
+          </button>
+
+          <p
+            class="form-note"
+            id="ad-provider-status"
+            aria-live="polite"
+          ></p>
+        </article>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="partnerTasks">Partner tasks</p>
+              <h2 data-i18n="availableTasks">Available tasks</h2>
+            </div>
+
+            <span class="count-chip" id="partner-task-count">0</span>
+          </div>
+
+          <div
+            class="task-list"
+            id="partner-task-list"
+            aria-live="polite"
+          ></div>
+
+          <div
+            class="empty-state glass-card"
+            id="partner-tasks-empty"
+            hidden
+          >
+            <span aria-hidden="true">🗂️</span>
+            <h3 data-i18n="noTasks">No tasks available</h3>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="verification">Verification</p>
+              <h2 data-i18n="verificationTasks">Verification tasks</h2>
+            </div>
+
+            <span class="count-chip" id="verification-task-count">0</span>
+          </div>
+
+          <div
+            class="task-list"
+            id="verification-task-list"
+            aria-live="polite"
+          ></div>
+
+          <div
+            class="empty-state glass-card"
+            id="verification-tasks-empty"
+            hidden
+          >
+            <span aria-hidden="true">🔐</span>
+            <h3 data-i18n="noVerificationTasks">
+              No verification tasks available
+            </h3>
+          </div>
+        </section>
+      </section>
+
+      <!-- Refer -->
+      <section
+        class="tab-panel"
+        id="tab-refer"
+        data-tab-panel="refer"
+        aria-labelledby="nav-refer"
+        hidden
+      >
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow" data-i18n="refer">Refer</p>
+            <h1 data-i18n="inviteFriends">
+              Invite friends to MMS CLUB
+            </h1>
+          </div>
+        </header>
+
+        <article class="referral-card glass-card spotlight-card">
+          <div class="referral-visual" aria-hidden="true">
+            <img
+              src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+              alt=""
+              width="82"
+              height="82"
+            >
+            <span class="referral-ring"></span>
+          </div>
+
+          <h2 data-i18n="yourReferralLink">Your referral link</h2>
+
+          <p data-i18n="referralDescription">
+            Share your link. Qualified referrals are counted after they
+            complete the required tasks.
+          </p>
+
+          <div class="copy-field">
+            <input
+              id="referral-link"
+              type="text"
+              readonly
+              aria-label="Referral link"
+              value=""
+            >
+
+            <button
+              class="button button-secondary"
+              id="copy-referral-button"
+              type="button"
+              data-i18n="copy"
+            >
+              Copy
+            </button>
+          </div>
+
+          <button
+            class="button button-primary button-full"
+            id="share-referral-button"
+            type="button"
+            data-i18n="share"
+          >
+            Share
+          </button>
+        </article>
+
+        <section class="referral-summary stats-grid two-column">
+          <article class="stat-card glass-card">
+            <span class="stat-icon" aria-hidden="true">👥</span>
+            <strong id="qualified-referrals">0</strong>
+            <span data-i18n="qualified">Qualified</span>
+          </article>
+
+          <article class="stat-card glass-card">
+            <span class="stat-icon" aria-hidden="true">⏳</span>
+            <strong id="pending-referrals">0</strong>
+            <span data-i18n="pending">Pending</span>
+          </article>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="progress">Progress</p>
+              <h2 data-i18n="referralMilestones">
+                Referral milestones
+              </h2>
+            </div>
+          </div>
+
+          <div
+            class="milestone-list glass-card"
+            id="milestone-list"
+          ></div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="recent">Recent</p>
+              <h2 data-i18n="latestReferrals">Latest referrals</h2>
+            </div>
+          </div>
+
+          <div
+            class="referral-list"
+            id="referral-list"
+            aria-live="polite"
+          ></div>
+
+          <div
+            class="empty-state glass-card"
+            id="referrals-empty"
+            hidden
+          >
+            <span aria-hidden="true">👋</span>
+            <h3 data-i18n="noReferrals">No referrals yet</h3>
+          </div>
+        </section>
+      </section>
+
+      <!-- Profile -->
+      <section
+        class="tab-panel"
+        id="tab-profile"
+        data-tab-panel="profile"
+        aria-labelledby="nav-profile"
+        hidden
+      >
+        <article class="profile-card glass-card spotlight-card">
+          <img
+            class="profile-avatar"
+            id="profile-avatar"
+            src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+            alt=""
+            width="92"
+            height="92"
+          >
+
+          <div class="profile-copy">
+            <h1 id="profile-name">User</h1>
+            <p id="profile-username">@username</p>
+            <p>
+              <span data-i18n="telegramId">Telegram ID</span>:
+              <strong id="profile-telegram-id">—</strong>
+            </p>
+          </div>
+
+          <div class="profile-balance">
+            <span data-i18n="virtualBalance">Virtual balance</span>
+            <strong>
+              <span id="profile-balance-value">0</span>
+              <span id="profile-coin-label">Coins</span>
+            </strong>
+          </div>
+        </article>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="requirements">Requirements</p>
+              <h2 data-i18n="withdrawalRequirements">
+                Withdrawal requirements
+              </h2>
+            </div>
+          </div>
+
+          <div
+            class="requirements-card glass-card"
+            id="withdrawal-requirements"
+          >
+            <div class="requirement-row">
+              <span data-i18n="referrals">Referrals</span>
+              <strong>
+                <span id="requirement-referrals-current">0</span> /
+                <span id="requirement-referrals-target">15</span>
+              </strong>
+            </div>
+
+            <div class="mini-progress">
+              <span id="requirement-referrals-fill"></span>
+            </div>
+
+            <div class="requirement-row">
+              <span data-i18n="unlocks">Unlocks</span>
+              <strong>
+                <span id="requirement-unlocks-current">0</span> /
+                <span id="requirement-unlocks-target">20</span>
+              </strong>
+            </div>
+
+            <div class="mini-progress">
+              <span id="requirement-unlocks-fill"></span>
+            </div>
+
+            <div class="requirement-row">
+              <span data-i18n="tasksToday">Tasks today</span>
+              <strong>
+                <span id="requirement-tasks-current">0</span> /
+                <span id="requirement-tasks-target">30</span>
+              </strong>
+            </div>
+
+            <div class="mini-progress">
+              <span id="requirement-tasks-fill"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="request">Request</p>
+              <h2 data-i18n="withdrawCoins">Withdraw virtual coins</h2>
+            </div>
+          </div>
+
+          <form
+            class="withdrawal-form glass-card"
+            id="withdrawal-form"
+            novalidate
+          >
+            <label class="field">
+              <span data-i18n="method">Method</span>
+
+              <select
+                id="withdrawal-method"
+                name="method"
+                required
+              ></select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="walletOrId">Wallet or account ID</span>
+
+              <input
+                id="withdrawal-wallet"
+                name="wallet"
+                type="text"
+                minlength="3"
+                maxlength="120"
+                autocomplete="off"
+                required
+              >
+            </label>
+
+            <label class="field">
+              <span data-i18n="amount">Amount</span>
+
+              <input
+                id="withdrawal-amount"
+                name="amount"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                step="1"
+                required
+              >
+            </label>
+
+            <p class="form-note" id="withdrawal-range-note"></p>
+
+            <p
+              class="virtual-coin-note"
+              id="virtual-coin-note"
+            >
+              Coins are virtual. Approval does not transfer real money.
+            </p>
+
+            <button
+              class="button button-primary button-full"
+              id="withdrawal-submit"
+              type="submit"
+              data-i18n="submitRequest"
+            >
+              Submit request
+            </button>
+          </form>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="history">History</p>
+              <h2 data-i18n="withdrawalHistory">Withdrawal history</h2>
+            </div>
+          </div>
+
+          <div
+            class="withdrawal-list"
+            id="withdrawal-list"
+            aria-live="polite"
+          ></div>
+
+          <div
+            class="empty-state glass-card"
+            id="withdrawals-empty"
+            hidden
+          >
+            <span aria-hidden="true">📄</span>
+            <h3 data-i18n="noWithdrawalRequests">
+              No withdrawal requests
+            </h3>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="settings">Settings</p>
+              <h2 data-i18n="appPreferences">App preferences</h2>
+            </div>
+          </div>
+
+          <div class="settings-card glass-card">
+            <label class="field">
+              <span data-i18n="language">Language</span>
+
+              <select id="language-select">
+                <option value="en">English</option>
+                <option value="bn">বাংলা</option>
+                <option value="hi">हिन्दी</option>
+              </select>
+            </label>
+
+            <a
+              class="settings-link"
+              id="support-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="support">Support</span>
+              <span aria-hidden="true">›</span>
+            </a>
+
+            <button
+              class="settings-link button-reset"
+              id="refresh-app-button"
+              type="button"
+            >
+              <span aria-hidden="true">↻</span>
+              <span data-i18n="refreshApp">Refresh app</span>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Floating promotional images -->
+    <div
+      class="floating-promos"
+      id="floating-promos"
+      aria-label="Promotions"
+    ></div>
+
+    <!-- Bottom navigation -->
+    <nav
+      class="bottom-navigation"
+      id="bottom-navigation"
+      aria-label="Main navigation"
+    >
+      <span
+        class="navigation-highlight"
+        id="navigation-highlight"
+        aria-hidden="true"
+      ></span>
+
+      <button
+        class="nav-item active"
+        id="nav-home"
+        type="button"
+        data-tab="home"
+        aria-controls="tab-home"
+        aria-selected="true"
+      >
+        <span class="nav-icon" aria-hidden="true">⌂</span>
+        <span data-i18n="home">Home</span>
+      </button>
+
+      <button
+        class="nav-item"
+        id="nav-earn"
+        type="button"
+        data-tab="earn"
+        aria-controls="tab-earn"
+        aria-selected="false"
+      >
+        <span class="nav-icon" aria-hidden="true">◇</span>
+        <span data-i18n="earn">Earn</span>
+      </button>
+
+      <button
+        class="nav-item"
+        id="nav-refer"
+        type="button"
+        data-tab="refer"
+        aria-controls="tab-refer"
+        aria-selected="false"
+      >
+        <span class="nav-icon" aria-hidden="true">◎</span>
+        <span data-i18n="refer">Refer</span>
+      </button>
+
+      <button
+        class="nav-item"
+        id="nav-profile"
+        type="button"
+        data-tab="profile"
+        aria-controls="tab-profile"
+        aria-selected="false"
+      >
+        <span class="nav-icon" aria-hidden="true">○</span>
+        <span data-i18n="profile">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Link details and unlock bottom sheet -->
+  <div
+    class="sheet-overlay"
+    id="link-sheet-overlay"
+    hidden
+  >
+    <section
+      class="bottom-sheet"
+      id="link-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="link-sheet-title"
+    >
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <button
+        class="sheet-close icon-button"
+        id="close-link-sheet"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <img
+        class="sheet-banner"
+        id="link-sheet-banner"
+        src="https://kommodo.ai/i/0SO61SmWnqR2d2ouleko"
+        alt=""
+      >
+
+      <div class="sheet-content">
+        <div class="episode-chip" id="link-sheet-episode" hidden></div>
+
+        <h2 id="link-sheet-title">Link</h2>
+        <p id="link-sheet-description"></p>
+
+        <div class="sheet-task-section">
+          <h3 data-i18n="requiredTasks">Required tasks</h3>
+
+          <div
+            class="sheet-task-list"
+            id="link-sheet-task-list"
+          ></div>
+        </div>
+
+        <button
+          class="button button-primary button-full"
+          id="unlock-link-button"
+          type="button"
+          data-i18n="unlock"
+        >
+          Unlock
+        </button>
+
+        <button
+          class="button button-secondary button-full"
+          id="get-file-button"
+          type="button"
+          hidden
+          data-i18n="getFile"
+        >
+          Get file
+        </button>
+
+        <button
+          class="button button-secondary button-full"
+          id="open-unlocked-link-button"
+          type="button"
+          hidden
+          data-i18n="openLink"
+        >
+          Open link
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Verification task sheet -->
+  <div
+    class="sheet-overlay"
+    id="verification-sheet-overlay"
+    hidden
+  >
+    <section
+      class="bottom-sheet compact-sheet"
+      id="verification-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="verification-sheet-title"
+    >
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <button
+        class="sheet-close icon-button"
+        id="close-verification-sheet"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <div class="sheet-content">
+        <p class="eyebrow" data-i18n="verification">Verification</p>
+        <h2 id="verification-sheet-title">Task</h2>
+        <p id="verification-sheet-description"></p>
+
+        <button
+          class="button button-secondary button-full"
+          id="open-verification-link"
+          type="button"
+          data-i18n="openTask"
+        >
+          Open task
+        </button>
+
+        <form id="verification-form">
+          <label class="field">
+            <span data-i18n="verificationCode">Verification code</span>
+
+            <input
+              id="verification-code"
+              type="text"
+              maxlength="100"
+              autocomplete="off"
+              required
+            >
+          </label>
+
+          <button
+            class="button button-primary button-full"
+            id="verify-task-button"
+            type="submit"
+            data-i18n="verify"
+          >
+            Verify
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Notifications sheet -->
+  <div
+    class="sheet-overlay"
+    id="notifications-overlay"
+    hidden
+  >
+    <section
+      class="bottom-sheet compact-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="notifications-title"
+    >
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <button
+        class="sheet-close icon-button"
+        id="close-notifications"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <div class="sheet-content">
+        <p class="eyebrow" data-i18n="latest">Latest</p>
+        <h2 id="notifications-title" data-i18n="notifications">
+          Notifications
+        </h2>
+
+        <div
+          class="notification-list"
+          id="notification-list"
+        ></div>
+
+        <div
+          class="empty-state"
+          id="notifications-empty"
+          hidden
+        >
+          <span aria-hidden="true">🔔</span>
+          <h3 data-i18n="noNotifications">No notifications</h3>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Confirmation dialog -->
+  <div
+    class="dialog-overlay"
+    id="confirmation-overlay"
+    hidden
+  >
+    <section
+      class="confirmation-dialog glass-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmation-title"
+    >
+      <h2 id="confirmation-title">Confirm</h2>
+      <p id="confirmation-message"></p>
+
+      <div class="dialog-actions">
+        <button
+          class="button button-secondary"
+          id="confirmation-cancel"
+          type="button"
+          data-i18n="cancel"
+        >
+          Cancel
+        </button>
+
+        <button
+          class="button button-primary"
+          id="confirmation-accept"
+          type="button"
+          data-i18n="confirm"
+        >
+          Confirm
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toasts -->
+  <div
+    class="toast-region"
+    id="toast-region"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <!-- Confetti and click effects -->
+  <div
+    class="effects-layer"
+    id="effects-layer"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Reusable templates -->
+  <template id="link-card-template">
+    <article class="link-card glass-card">
+      <div class="link-thumbnail-wrap">
+        <img
+          class="link-thumbnail"
+          src=""
+          alt=""
+          loading="lazy"
+        >
+
+        <span class="episode-badge" hidden></span>
+        <span class="link-lock" aria-hidden="true">🔒</span>
+      </div>
+
+      <div class="link-card-content">
+        <h3 class="link-title"></h3>
+
+        <div
+          class="task-progress-dots"
+          aria-label="Task progress"
+        ></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="task-card-template">
+    <article class="task-card glass-card">
+      <div class="task-icon" aria-hidden="true">✓</div>
+
+      <div class="task-copy">
+        <h3 class="task-title"></h3>
+        <p class="task-description"></p>
+
+        <div class="task-meta">
+          <span class="task-time"></span>
+          <span class="task-reward"></span>
+        </div>
+      </div>
+
+      <button
+        class="button button-small task-action"
+        type="button"
+      >
+        Start
+      </button>
+    </article>
+  </template>
+
+  <template id="withdrawal-card-template">
+    <article class="withdrawal-card glass-card">
+      <div class="withdrawal-card-header">
+        <strong class="withdrawal-amount"></strong>
+        <span class="status-chip"></span>
+      </div>
+
+      <dl>
+        <div>
+          <dt data-i18n="method">Method</dt>
+          <dd class="withdrawal-method"></dd>
+        </div>
+
+        <div>
+          <dt data-i18n="requestDate">Request date</dt>
+          <dd class="withdrawal-date"></dd>
+        </div>
+      </dl>
+
+      <p class="withdrawal-note" hidden></p>
+
+      <p class="virtual-coin-note">
+        Coins are virtual. Approval does not transfer real money.
+      </p>
+    </article>
+  </template>
+
+  <script
+    src="https://telegram.org/js/telegram-web-app.js"
+  ></script>
+
+  <script
+    type="module"
+    src="/app.js"
+  ></script>
+</body>
+</html>
