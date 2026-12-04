@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function adminRef() {
+      return /databases/$(database)/documents/admins/$(request.auth.uid);
+    }
+    function isAdmin() { return signedIn() && exists(adminRef()); }
+    function role() { return get(adminRef()).data.get('role', 'admin'); }
+    // Missing role or old role "admin" counts as super.
+    function isSuper() { return isAdmin() && (role() == 'super' || role() == 'admin'); }
+    function canWrite() { return isAdmin() && (role() in ['super', 'manager', 'admin']); }
+    function ownsDoc() { return signedIn() && resource.data.get('uid', '') == request.auth.uid; }
+
+    // ---- Users: read own profile only. No client writes. ----
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if false;
+    }
+
+    // ---- Per-user data (backend stores a "uid" field in each): read own, no writes ----
+    match /transactions/{id}      { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /withdrawals/{id}       { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /task_completions/{id}  { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /ad_progress/{id}       { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /user_daily/{id}        { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /mission_claims/{id}    { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /user_achievements/{id} { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /inbox/{id}             { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+    match /tickets/{id}           { allow read: if ownsDoc() || isAdmin(); allow write: if false; }
+
+    // Referrals: the referrer (field referrerUid) reads own rows.
+    match /referrals/{id} {
+      allow read: if (signedIn() && resource.data.get('referrerUid', '') == request.auth.uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // ---- Server-only collections: admins may read, nobody writes from the browser ----
+    match /ad_sessions/{id}  { allow read: if isAdmin(); allow write: if false; }
+    match /ad_events/{id}    { allow read: if isAdmin(); allow write: if false; }
+    match /task_codes/{id}   { allow read: if isAdmin(); allow write: if false; }
+    match /files/{id}        { allow read: if isAdmin(); allow write: if false; }
+    match /promo_codes/{id}  { allow read: if isAdmin(); allow write: if false; }
+    match /promo_redemptions/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /stats/{id}        { allow read: if isAdmin(); allow write: if false; }
+    match /stats_day/{id}    { allow read: if isAdmin(); allow write: if false; }
+    match /reports/{id}      { allow read: if isAdmin(); allow write: if false; }
+    match /error_logs/{id}   { allow read: if isAdmin(); allow write: if false; }
+
+    // ---- Audit log: admins may add their own entries, never edit or delete ----
+    match /admin_logs/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.get('uid', '') == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // ---- Hidden unlock URL: only the user who finished the link, plus admins ----
+    match /link_secrets/{linkId} {
+      allow read: if isAdmin() || (
+        signedIn() &&
+        exists(/databases/$(database)/documents/task_completions/$(request.auth.uid + 'link' + linkId)) &&
+        get(/databases/$(database)/documents/task_completions/$(request.auth.uid + 'link' + linkId)).data.get('done', false) == true
+      );
+      allow write: if canWrite();
+    }
+
+    // ---- Public content: anyone reads, only super/manager write. NEVER store secrets here. ----
+    match /viral_links/{id}        { allow read: if true; allow write: if canWrite(); }
+    match /partner_tasks/{id}      { allow read: if true; allow write: if canWrite(); }
+    match /verification_tasks/{id} { allow read: if true; allow write: if canWrite(); }
+    match /video_ads/{id}          { allow read: if true; allow write: if canWrite(); }
+    match /banners/{id}            { allow read: if true; allow write: if canWrite(); }
+    match /floaters/{id}           { allow read: if true; allow write: if canWrite(); }
+    match /milestones/{id}         { allow read: if true; allow write: if canWrite(); }
+    match /notifications/{id}      { allow read: if true; allow write: if canWrite(); }
+    match /missions/{id}           { allow read: if true; allow write: if canWrite(); }
+    match /achievements/{id}       { allow read: if true; allow write: if canWrite(); }
+    match /settings/{id}           { allow read: if true; allow write: if canWrite(); }
+
+    // Leaderboards: first name and numbers only, written by the backend.
+    match /leaderboards/{week}/entries/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ---- Admin roles: an admin reads own document (login check); only super manages ----
+    match /admins/{adminId} {
+      allow read: if signedIn() && (request.auth.uid == adminId || isSuper());
+      allow write: if isSuper();
+    }
+  }
+}
