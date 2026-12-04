@@ -1655,7 +1655,7 @@ async function handleAdminUpsertContent(context, body) {
 
   const data = body?.data;
 
-  if (!data || typeof data !== "object") {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
     throw new AppError(
       "Document data is required.",
       400,
@@ -1663,16 +1663,21 @@ async function handleAdminUpsertContent(context, body) {
     );
   }
 
+  // The hidden unlock URL never goes into a public document.
+  const { unlockUrl: rawUnlockUrl, ...publicData } = data;
+  const hasUnlockUrl =
+    collection === "viral_links" && typeof rawUnlockUrl === "string";
+  const unlockUrl = hasUnlockUrl && rawUnlockUrl ? safeUrl(rawUnlockUrl) : "";
+
   const rawId = cleanIdentifier(body?.id, 100);
   const documentId = rawId || transactionId("doc");
-
   const now = utcTimestamp();
 
   await commitWrites(env, (tx) => {
     tx.set(
       `${collection}/${documentId}`,
       {
-        ...data,
+        ...publicData,
         updatedAt: now,
         updatedBy: firebaseUser.uid
       },
@@ -1681,28 +1686,7 @@ async function handleAdminUpsertContent(context, body) {
       }
     );
 
-    const logId = transactionId("log");
-
-    tx.set(
-      `admin_logs/${logId}`,
-      {
-        uid: firebaseUser.uid,
-        action: "content_upsert",
-        collection,
-        targetId: documentId,
-        createdAt: now
-      },
-      {
-        exists: false
-      }
-    );
-  });
-
-  // If a viral_links document carries a hidden unlockUrl, split it out.
-  if (collection === "viral_links" && typeof data.unlockUrl === "string") {
-    const unlockUrl = data.unlockUrl ? safeUrl(data.unlockUrl) : "";
-
-    await commitWrites(env, (tx) => {
+    if (hasUnlockUrl) {
       tx.set(
         `link_secrets/${documentId}`,
         {
@@ -1713,57 +1697,16 @@ async function handleAdminUpsertContent(context, body) {
           merge: true
         }
       );
-
-      tx.update(
-        `${collection}/${documentId}`,
-        {
-          unlockUrl: ""
-        },
-        {
-          exists: true
-        }
-      );
-    });
-  }
-
-  return ok({
-    id: documentId
-  });
-}
-
-async function handleAdminDeleteContent(context, body) {
-  const { env, request } = context;
-  const { firebaseUser } =
-    await authenticateAdminRequest(env, request, ["super", "manager"]);
-
-  const collection = cleanIdentifier(body?.collection, 40);
-  const documentId = cleanIdentifier(body?.id, 100);
-
-  if (!collection || !documentId) {
-    throw new AppError(
-      "collection and id are required.",
-      400,
-      "FIELDS_REQUIRED"
-    );
-  }
-
-  await commitWrites(env, (tx) => {
-    tx.delete(`${collection}/${documentId}`);
-
-    if (collection === "viral_links") {
-      tx.delete(`link_secrets/${documentId}`);
     }
 
-    const logId = transactionId("log");
-
     tx.set(
-      `admin_logs/${logId}`,
+      `admin_logs/${transactionId("log")}`,
       {
         uid: firebaseUser.uid,
-        action: "content_delete",
+        action: "content_upsert",
         collection,
         targetId: documentId,
-        createdAt: utcTimestamp()
+        createdAt: now
       },
       {
         exists: false
